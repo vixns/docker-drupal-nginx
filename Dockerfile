@@ -4,8 +4,8 @@ USER root
 COPY nginx.conf /etc/nginx/conf.d/nginx.conf
 
 # https://www.drupal.org/node/3060/release
-ENV DRUPAL_VERSION 11.3.20
-ENV DRUPAL_MD5 23260b87e132f2e37c108c21fd3b9393
+ENV DRUPAL_VERSION 10.6.20
+ENV DRUPAL_MD5 09db32a36d452ff9e90612399a5557a4
 
 RUN apt-get update \
   && apt install --no-install-recommends -y git sudo unzip default-mysql-client default-libmysqlclient-dev libgmp-dev libsodium-dev libzip-dev \
