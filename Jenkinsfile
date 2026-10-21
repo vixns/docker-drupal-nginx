@@ -16,15 +16,7 @@ node {
         """
     }
 
-    // Note: qemu is responsible for building images that are not supported by host
-    stage("Register QEMU emulators") {
-        sh """
-        docker run --rm --privileged docker/binfmt:820fdd95a9972a5308930a2bdfb8573dd4447ad3
-        docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
-        """
-    }
-
-    // Create a buildx builder container to do the multi-architectural builds
+    // Create a buildx builder container
     stage("Create Buildx Builder") {
         sh """
         ## Create buildx builder if not exists
@@ -33,10 +25,9 @@ node {
         """
     }
 
-    // Now we build using buildx
-    stage("Build multi-arch image") {
+    stage("Build amd64 image") {
         sh """
-        docker buildx build --platform linux/amd64,linux/arm64 --push -t vixns/drupal-nginx:$BRANCH_NAME .
+        docker buildx build --platform linux/amd64 --push -t vixns/drupal-nginx:$BRANCH_NAME .
         """
     }
   }
