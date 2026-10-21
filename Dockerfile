@@ -1,15 +1,15 @@
-FROM vixns/php-nginx:8.3.11
+FROM vixns/php-nginx:8.3.36
 WORKDIR /data/htdocs
 USER root
 COPY nginx.conf /etc/nginx/conf.d/nginx.conf
 
 # https://www.drupal.org/node/3060/release
-ENV DRUPAL_VERSION 10.3.10
-ENV DRUPAL_MD5 efbaf38c19539ec0f1167e6c78ff66a2
+ENV DRUPAL_VERSION 11.4.11
+ENV DRUPAL_MD5 7be4f59239b421684573764a8809cfb1
 
 RUN apt-get update \
-  && apt install -t bookworm-backports --no-install-recommends -y git sudo unzip default-mysql-client default-libmysqlclient-dev libgmp-dev libsodium-dev libzip-dev \
-  libcurl3-gnutls libcurl4-gnutls-dev \
+  && apt install --no-install-recommends -y git sudo unzip default-mysql-client default-libmysqlclient-dev libgmp-dev libsodium-dev libzip-dev \
+  libcurl3t64-gnutls libcurl4-gnutls-dev \
   && rm -rf /var/lib/apt/lists/* \
   && curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer \
   && docker-php-ext-install pdo_mysql bcmath gmp zip exif \
