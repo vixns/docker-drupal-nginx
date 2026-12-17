@@ -1,11 +1,11 @@
-FROM vixns/php-nginx:8.3.36
+FROM vixns/php-nginx:8.3.38
 WORKDIR /data/htdocs
 USER root
 COPY nginx.conf /etc/nginx/conf.d/nginx.conf
 
 # https://www.drupal.org/node/3060/release
-ENV DRUPAL_VERSION 10.6.20
-ENV DRUPAL_MD5 09db32a36d452ff9e90612399a5557a4
+ENV DRUPAL_VERSION 10.6.24
+ENV DRUPAL_MD5 8e1dd4715a17ebdeb2d83c8e05aa5c76
 
 RUN apt-get update \
   && apt install --no-install-recommends -y git sudo unzip default-mysql-client default-libmysqlclient-dev libgmp-dev libsodium-dev libzip-dev \
